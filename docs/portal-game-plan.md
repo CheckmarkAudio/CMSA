@@ -1,8 +1,17 @@
 # Portal Game Plan
 
-For Bridget and Gavin to discuss · Draft 1 · 2026-10-24
+For Bridget and Gavin to discuss · Draft 2 · 2026-10-24
 
 The six headings follow the PORTAL item in the planning checklist. Full detail lives in [portal-structure.md](portal-structure.md); draft answers to every open question are in [open-questions.md](open-questions.md).
+
+---
+
+## The pitch in four steps
+
+1. **Make it official.** Checkmark is not in New Mexico's Private Post-Secondary School Directory as authorized, accredited, or exempt. Contact NMHED's Private Post-Secondary Schools Division first to settle whether authorization is required. Until then, don't describe the program as accredited or state approved; pilot enrollment may need to wait for the answer.
+2. **Write the program.** Objectives are drafted; rubrics, assignments, and annotated lessons are written a module ahead of students.
+3. **Build the portal.** Pilot with Module 1 in about 5 months; full portal in about 12.
+4. **Grow.** Outcome data, grants, ratings, accreditation later, and Patch Lab for other schools.
 
 ---
 
@@ -130,13 +139,13 @@ Assumes one person building part-time, about 10–15 hours a week with AI help, 
 
 | Weeks | Building | Content (Gavin, Bridget) | Decisions and admin |
 | --- | --- | --- | --- |
-| **1–3** | Adjust the brand gold; clickable prototype of Home, Lessons, and the teacher roster with sample data | Edit the Module 1 objectives | Go through the open questions; contact NMHED about state authorization |
+| **1–3** | Adjust the brand gold; clickable prototype of Home, Lessons, and the teacher roster with sample data | Edit the Module 1 objectives | Contact NMHED about state authorization; go through the open questions |
 | **4–6** | Foundation: Supabase project, sign-in, roles, portal frame | Module 1 rubrics and assignments | Review the prototype together |
 | **7–10** | Lessons and pacing: chapters, unlocks, holds | Module 1 annotated lessons; finish Module 1 objectives | |
 | **11–18** | Homework loop: uploads, grading screen, gradebook, objectives view, attendance, teacher roster | Edit Module 2 objectives | Grading policy written into `school/governance/` |
 | **15–20** | Module 1 core labs (8) | Module 2 rubrics and assignments | |
 | **20–22** | Testing with Gavin; fixes | | Enroll pilot students |
-| **≈ Week 22** | **Pilot starts: Module 1** | | |
+| **≈ Week 22** | **Pilot starts: Module 1** | | Depends on NMHED's answer if authorization is required |
 | **22–30** | Second release: notes, wall, messages, notifications, audio-pinned comments | Module 3 objectives, rubrics, and assignments | |
 | **26–36** | Module 2 core labs (8); third release begins: Patch Lab handshake, resource lists | Annotated lessons for Module 2 | |
 | **36–48** | Module 3 core labs (8); reports; video slot | Annotated lessons for Module 3 | First outcome report |
