@@ -1,8 +1,10 @@
 # Checkmark School of Audio — Student Portal Structure
 
-Version 1.9 · 2026-10-13 · Bridget and Gavin
+Version 2.0 · 2026-10-24 · Bridget and Gavin
 
 Built from the planning notes in [notes/total-revamp-checklist.md](notes/total-revamp-checklist.md).
+
+Companion documents: the build plan and timeline in [portal-game-plan.md](portal-game-plan.md), and draft answers to every open question in [open-questions.md](open-questions.md).
 
 ## 1. Purpose
 
@@ -40,7 +42,7 @@ One word per thing, used everywhere.
 | **Module** | A 4-month block of the program | 3 |
 | **Chapter** | A 2-week unit. This is the "lesson" that unlocks in the portal. | 24 (8 per module) |
 | **Class** | One 4-hour in-person session | 48 (2 per chapter) |
-| **Lab** | An interactive page inside a chapter | 41 so far |
+| **Lab** | An interactive page inside a chapter. Each chapter has one required **core lab**; the rest are optional **practice labs** (draft). | 24 core + 17 practice |
 
 The modules:
 
@@ -421,14 +423,14 @@ Alternative considered: adopting a ready-made system such as Canvas or Moodle. I
 
 The portal can only track what has been defined. These documents exist in `school/` as a title and a one-line description, and need real content:
 
-- **Learning objectives** for each chapter — `school/curriculum/learning-objectives-master-list.md`
+- **Learning objectives** for each chapter — `school/curriculum/learning-objectives-master-list.md` *(first draft written 2026-10-24: 83 objectives, 51 essential; needs Gavin's review)*
 - **Assignments** for each module — `school/modules/*/assignments.md`
 - **Rubrics** for each module — `school/modules/*/rubric.md`
 - **Grading policy** — `school/governance/grading-and-assessment-policy.md`
 - **Chapter plans** — all 24 share the same generic text for Class 1 and Class 2
 - Attendance, late work, and conduct policies; teacher routines; student handbook
 
-Already written and usable: the scope and sequence, the Checkmark Production Method and its student booklet, the active syllabus, and the three module guides.
+Already written and usable, or drafted: the scope and sequence, the Checkmark Production Method and its student booklet, the active syllabus, and the three module guides.
 
 ## 17. Decisions
 
@@ -452,6 +454,9 @@ Already written and usable: the scope and sequence, the Checkmark Production Met
 | Messages and notifications | In the header |
 
 **Open**
+
+Each of these now has a draft answer in [open-questions.md](open-questions.md).
+
 
 1. **Grading approach.** Approve "mastery during the program, a letter at the end" in section 6. If approved, the calculation of the end-of-module letter is still to be worked out.
 2. **Minors plan (revisit).** A full plan for enrolling minors in the program, reviewed by a lawyer. See section 7.
