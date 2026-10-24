@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkmark Production Blueprint Method - Student Guide</title>
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --warm: #fbf4e8;
+      --ink: #151312;
+      --text: #3b3631;
+      --muted: #716b62;
+      --gold: #b98222;
+      --gold-dark: #8a5f15;
+      --gold-soft: #ead3a6;
+      --gold-pale: #f8edda;
+      --line: #d7b77c;
+      --sage: #9cac84;
+      --clay: #c98d68;
+      --walnut: #6c4b35;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #d9cfbf;
+    }
+
+    body {
+      padding: 24px 0;
+    }
+
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    .page {
+      position: relative;
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto 24px;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.98), rgba(255, 253, 248, 0.96) 48%, rgba(249, 239, 222, 0.92)),
+        var(--paper);
+      box-shadow: 0 18px 42px rgba(64, 42, 16, 0.2);
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page::before {
+      right: -0.32in;
+      top: -0.22in;
+      width: 2.85in;
+      height: 1.65in;
+      border: 1px solid rgba(185, 130, 34, 0.18);
+      border-width: 0 0 1px 1px;
+      border-radius: 0 0 0 100%;
+      box-shadow:
+        -0.1in 0.1in 0 -0.085in rgba(185, 130, 34, 0.22),
+        -0.22in 0.2in 0 -0.18in rgba(185, 130, 34, 0.18),
+        -0.34in 0.3in 0 -0.27in rgba(185, 130, 34, 0.13);
+    }
+
+    .page::after {
+      left: -0.55in;
+      bottom: -0.72in;
+      width: 3.85in;
+      height: 2.2in;
+      border-radius: 100% 100% 0 0;
+      background:
+        linear-gradient(160deg, rgba(227, 197, 148, 0.5), rgba(255, 255, 255, 0.1) 56%),
+        repeating-linear-gradient(14deg, rgba(185, 130, 34, 0.13) 0 1px, transparent 1px 17px);
+      transform: rotate(-9deg);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 0.32in;
+      border: 1px solid rgba(185, 130, 34, 0.28);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0.06in;
+      border: 1px solid rgba(185, 130, 34, 0.16);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0.55in 0.72in 0.7in;
+    }
+
+    .cover .content {
+      align-items: center;
+      text-align: center;
+      padding: 0.58in 0.68in 0.56in;
+    }
+
+    .logo-cover {
+      width: 1.18in;
+      height: 1.18in;
+      object-fit: contain;
+      margin: 0.12in 0 0.04in;
+    }
+
+    .school-name {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.38in;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .school-subtitle {
+      width: 4.1in;
+      margin: 0.08in 0 0.44in;
+      padding-top: 0.08in;
+      border-top: 1.4px solid var(--gold);
+      color: #34302c;
+      font-size: 0.12in;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .rule-label,
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14in;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .rule-label {
+      width: 4.7in;
+      margin: 0 auto 0.18in;
+      font-size: 0.22in;
+    }
+
+    .rule-label::before,
+    .rule-label::after,
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .rule-label::before,
+    .rule-label::after {
+      width: 1.4in;
+    }
+
+    .ornament {
+      margin: 0.12in auto 0.2in;
+      font-size: 0.13in;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      width: 0.85in;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0;
+    }
+
+    .cover-title {
+      max-width: 7.05in;
+      font-size: 0.7in;
+      font-weight: 600;
+      line-height: 0.93;
+      text-transform: uppercase;
+    }
+
+    .cover-title span {
+      display: block;
+    }
+
+    .cover-title .gold {
+      color: var(--gold);
+      font-size: 0.64in;
+    }
+
+    .module-box {
+      width: 6.42in;
+      margin: 0.36in auto 0.2in;
+      padding: 0.14in 0.25in;
+      border: 1.4px solid var(--gold);
+      outline: 1px solid rgba(185, 130, 34, 0.34);
+      outline-offset: 0.045in;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.25in;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      max-width: 4.1in;
+      margin: 0;
+      color: #433d36;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.18in;
+      font-style: italic;
+      line-height: 1.42;
+    }
+
+    .wave {
+      width: 5.7in;
+      height: 0.56in;
+      margin: 0.16in 0 0.12in;
+      opacity: 0.68;
+      flex: 0 0 auto;
+    }
+
+    .footer-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15in;
+      width: 5.8in;
+      margin-top: auto;
+      color: #292521;
+      font-size: 0.1in;
+      letter-spacing: 0.3em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .footer-label::before,
+    .footer-label::after {
+      content: "";
+      display: block;
+      width: 0.8in;
+      height: 1px;
+      background: var(--gold);
+      flex: 0 0 auto;
+    }
+
+    .page-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.18in;
+      height: 0.42in;
+      margin-bottom: 0.16in;
+      flex: 0 0 auto;
+    }
+
+    .page-header::before,
+    .page-header::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .page-header::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .header-logo {
+      width: 0.42in;
+      height: 0.42in;
+      object-fit: contain;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 0.14in;
+      flex: 0 0 auto;
+    }
+
+    .page-title h2 {
+      font-size: 0.42in;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .page-title p {
+      max-width: 5.95in;
+      margin: 0.12in auto 0;
+      color: var(--muted);
+      font-size: 0.135in;
+      line-height: 1.46;
+    }
+
+    .running-footer {
+      position: absolute;
+      left: 0.72in;
+      right: 0.72in;
+      bottom: 0.36in;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.18in;
+      color: #1f1b18;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.16in;
+    }
+
+    .running-footer::before,
+    .running-footer::after {
+      content: "";
+      height: 1px;
+      background: var(--gold);
+    }
+
+    p {
+      margin: 0 0 0.095in;
+      font-size: 0.112in;
+      line-height: 1.42;
+    }
+
+    ul,
+    ol {
+      margin: 0.04in 0 0;
+      padding-left: 0.16in;
+    }
+
+    li {
+      margin: 0 0 0.037in;
+      font-size: 0.1in;
+      line-height: 1.3;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.12in 0.18in;
+      margin-top: 0.12in;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 0.52in 1fr;
+      min-height: 0.5in;
+      border: 1.3px solid var(--line);
+      border-radius: 0.055in;
+      background: rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+    }
+
+    .stage b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1.3px solid var(--line);
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.28in;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .stage span {
+      display: flex;
+      align-items: center;
+      padding: 0.07in 0.13in;
+      color: #302b26;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.15in;
+      line-height: 1.18;
+    }
+
+    .principle {
+      margin-top: 0.24in;
+      padding: 0.16in 0.26in;
+      border: 1px solid rgba(185, 130, 34, 0.45);
+      outline: 1px solid rgba(185, 130, 34, 0.45);
+      outline-offset: 0.04in;
+      border-radius: 0.06in;
+      background: rgba(255, 252, 244, 0.86);
+      text-align: center;
+    }
+
+    .principle h3 {
+      margin-bottom: 0.055in;
+      color: var(--gold);
+      font-size: 0.27in;
+      font-weight: 500;
+    }
+
+    .principle p {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.145in;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.14in;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.11in;
+    }
+
+    .card,
+    .rule-card,
+    .check-card {
+      border: 1px solid rgba(185, 130, 34, 0.34);
+      border-radius: 0.07in;
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 0.045in 0.12in rgba(90, 63, 24, 0.06);
+    }
+
+    .card {
+      padding: 0.14in;
+    }
+
+    .card h3,
+    .rule-card h3,
+    .check-card h3,
+    .phase-label {
+      margin: 0 0 0.055in;
+      color: var(--gold);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.088in;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .phase-title {
+      display: grid;
+      grid-template-columns: 0.72in 1fr;
+      align-items: center;
+      gap: 0.16in;
+      margin: 0.02in 0 0.16in;
+      padding-bottom: 0.12in;
+      border-bottom: 1px solid rgba(185, 130, 34, 0.28);
+    }
+
+    .phase-title b {
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.58in;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .phase-title h2 {
+      font-size: 0.38in;
+      line-height: 1.05;
+      font-weight: 600;
+    }
+
+    .phase-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 0.16in;
+      align-items: start;
+    }
+
+    .phase-layout.equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .phase-main,
+    .phase-side {
+      display: flex;
+      flex-direction: column;
+      gap: 0.11in;
+      min-width: 0;
+    }
+
+    .rule-card {
+      margin-top: 0.14in;
+      padding: 0.12in 0.15in;
+      border-left: 0.045in solid var(--gold);
+      background: var(--gold-pale);
+    }
+
+    .rule-card p {
+      margin: 0;
+      color: #3b2a17;
+      font-weight: 600;
+    }
+
+    .compact {
+      columns: 2;
+      column-gap: 0.15in;
+    }
+
+    .compact li {
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.08in;
+      border: 1px solid rgba(185, 130, 34, 0.35);
+      border-radius: 0.05in;
+      overflow: hidden;
+      font-size: 0.09in;
+    }
+
+    th,
+    td {
+      padding: 0.055in 0.06in;
+      border-bottom: 1px solid rgba(185, 130, 34, 0.2);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--gold-dark);
+      background: rgba(248, 237, 218, 0.9);
+      font-size: 0.075in;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.11in;
+    }
+
+    .check-card {
+      padding: 0.11in;
+    }
+
+    .check-card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .check-card li {
+      position: relative;
+      padding-left: 0.16in;
+      font-size: 0.092in;
+    }
+
+    .check-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.034in;
+      width: 0.07in;
+      height: 0.07in;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .closing-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.08in 0.14in;
+      margin: 0.16in 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .closing-list li {
+      padding: 0.07in 0.1in;
+      border: 1px solid rgba(185, 130, 34, 0.28);
+      border-radius: 0.055in;
+      background: rgba(255, 255, 255, 0.68);
+      font-size: 0.11in;
+      line-height: 1.2;
+    }
+
+    .spacer {
+      flex: 1 1 auto;
+      min-height: 0.08in;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="frame"></div>
+    <div class="content">
+      <img class="logo-cover" src="../../brand/design-system/assets/logo-school-gold.png" alt="Checkmark School of Audio logo">
+      <h2 class="school-name">Checkmark</h2>
+      <div class="school-subtitle">Audio Engineering School</div>
+      <div class="rule-label">The</div>
+      <h1 class="cover-title">
+        <span>Checkmark</span>
+        <span class="gold">Production</span>
+        <span>Blueprint Method</span>
+      </h1>
+      <div class="module-box">Student Guide</div>
+      <div class="ornament">▥</div>
+      <p class="tagline">A clear step-by-step system for turning a blank session into a professional song.</p>
+      <svg class="wave" viewBox="0 0 720 86" aria-hidden="true">
+        <g fill="none" stroke="#b98222" stroke-width="2" stroke-linecap="round" opacity=".55">
+          <path d="M8 54h42M63 54v-18M79 54v-38M96 54v-16M116 54v-52M136 54v-29M154 54v-12M174 54v-24M196 54v-45M218 54v-68M240 54v-36M262 54v-18M286 54v-30M310 54v-14M336 54v-22M360 54v-10M384 54v-18M408 54v-31M432 54v-46M456 54v-32M480 54v-16M504 54v-24M530 54v-56M556 54v-68M582 54v-34M608 54v-18M634 54v-26M660 54v-14M686 54h28" />
+        </g>
+      </svg>
+      <div class="footer-label">Student Workbook • Production Method</div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="page-title">
+        <h2>How to Use This Method</h2>
+        <div class="ornament">▥</div>
+        <p>Each stage has one job. Follow the order, complete the task, and move forward. The method keeps students focused, reduces random decisions, and helps them finish stronger productions.</p>
+      </div>
+      <h2 style="text-align:center;font-size:.34in;margin:.08in 0 .05in;">The <span style="color:var(--gold)">12</span> Stages</h2>
+      <div class="stage-grid">
+        <div class="stage"><b>1</b><span>Study the Target</span></div>
+        <div class="stage"><b>7</b><span>Add Ear Candy and Foley Details</span></div>
+        <div class="stage"><b>2</b><span>Create the Song Blueprint</span></div>
+        <div class="stage"><b>8</b><span>Automation and Final Production Polish</span></div>
+        <div class="stage"><b>3</b><span>Build the Sound Palette</span></div>
+        <div class="stage"><b>9</b><span>Create the Mix Plan</span></div>
+        <div class="stage"><b>4</b><span>Create the Musical Parts</span></div>
+        <div class="stage"><b>10</b><span>Execute the Mix</span></div>
+        <div class="stage"><b>5</b><span>Arrange the Song</span></div>
+        <div class="stage"><b>11</b><span>Create the Mastering Plan</span></div>
+        <div class="stage"><b>6</b><span>Refine Transitions and Energy</span></div>
+        <div class="stage"><b>12</b><span>Execute the Master</span></div>
+      </div>
+      <div class="principle">
+        <h3>Core Principle</h3>
+        <p>Plan first. Prepare second. Execute third. Refine last.</p>
+      </div>
+      <footer class="running-footer">2</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="page-title">
+        <h2>Method Foundation</h2>
+        <div class="ornament">▥</div>
+      </div>
+      <div class="cards-2">
+        <div class="card">
+          <h3>Main Idea</h3>
+          <p>Most beginners open a blank session, choose random sounds, build a loop, change the drums, rewrite the chords, swap instruments, rearrange the song, and lose direction.</p>
+          <p>The method prevents that by separating production into clear stages.</p>
+        </div>
+        <div class="card">
+          <h3>Why It Works</h3>
+          <p>Professional music usually has clear structure, intentional sounds, strong parts, purposeful arrangement, controlled energy, clean transitions, detail, automation, a planned mix, and a controlled master.</p>
+          <p>The goal is not to remove creativity. The goal is to remove confusion.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:.14in;">
+        <h3>Template-First Mindset</h3>
+        <p>The template is the control system for the production. It should answer what section comes next, what instruments belong there, what each instrument is doing, where energy rises or drops, where the biggest moment happens, where the listener needs space or impact, what sounds need to be prepared, what details come later, and what must happen before mixing.</p>
+        <p>If the song feels disorganized, do not guess. Return to the template, correct the plan, and continue.</p>
+      </div>
+      <div class="cards-3" style="margin-top:.14in;">
+        <div class="card"><h3>Do Not</h3><ul><li>Mix during blueprinting.</li><li>Arrange before sounds are ready.</li><li>Rewrite during automation.</li></ul></div>
+        <div class="card"><h3>Do</h3><ul><li>Know the current stage.</li><li>Make the right decision.</li><li>Finish each task.</li></ul></div>
+        <div class="card"><h3>Result</h3><ul><li>Less guessing.</li><li>Better direction.</li><li>Cleaner finish.</li></ul></div>
+      </div>
+      <footer class="running-footer">3</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>1</b><h2>Study the Target</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Before building a song, students must understand what kind of finished song they are trying to make. Use the Sound-Alike Method to study professional songs in the same style.</p><p>The goal is not to copy the reference exactly. The goal is to understand how professional songs in that style are structured, arranged, produced, mixed, and finished.</p></div>
+          <div class="card"><h3>Questions to Ask</h3><ul><li>How does the song start?</li><li>When do the drums and bass enter?</li><li>What makes the chorus bigger than the verse?</li><li>What changes between sections?</li><li>How does the song build and release tension?</li><li>What small details make it feel finished?</li></ul></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Study</h3><ul class="compact"><li>Structure</li><li>Section length</li><li>Instruments</li><li>Drum patterns</li><li>Bass movement</li><li>Chords</li><li>Melody style</li><li>Hook placement</li><li>Energy changes</li><li>Transitions</li><li>Vocal arrangement</li><li>Effects</li><li>Ear candy</li><li>Foley details</li><li>Automation</li><li>Mix balance</li><li>Emotional direction</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>If you do not know what your song is supposed to do, study professional music until you understand the pattern.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">4</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>2</b><h2>Create the Song Blueprint</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>The blueprint is the full map of the song before production begins. Students map every section from beginning to end before building so the session has direction and avoids random arrangement decisions.</p></div>
+          <div class="card"><h3>Blueprint Decisions</h3><ul><li>Section name: Intro, Verse, Chorus, Bridge, Drop, Outro.</li><li>Instrument list: piano, guitar, kick, snare, bass, pad, vocal, background vocals.</li><li>Instrument role: chords, groove, harmony support, hook support, vocal response.</li><li>Energy level: low, medium, high, biggest moment.</li><li>Change from previous section: entrances, dropouts, wider chords, vocal layers, faster hats, filtered pads, extra percussion.</li><li>Listener experience: suspense, calm, intensity, release, confidence, sadness, excitement, final lift.</li></ul></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>DAW Marker Setup</h3><p>Place markers for every section. Common labels include Intro, Verse 1, Pre-Chorus, Chorus, Verse 2, Bridge, Breakdown, Drop, Final Chorus, and Outro.</p><p>Do not force every song into one form. Clearly label the form before building.</p></div>
+          <table>
+            <thead><tr><th>Section</th><th>Energy</th><th>Purpose</th></tr></thead>
+            <tbody><tr><td>Intro</td><td>Low</td><td>Establish mood</td></tr><tr><td>Verse</td><td>Medium</td><td>Introduce story</td></tr><tr><td>Chorus</td><td>High</td><td>Main hook</td></tr><tr><td>Final Chorus</td><td>Highest</td><td>Payoff</td></tr></tbody>
+          </table>
+          <div class="rule-card"><h3>Student Rule</h3><p>Do not build the full song until the blueprint is finished. Without it, the student is guessing.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">5</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>3</b><h2>Build the Sound Palette</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Once the song is mapped, prepare the sounds. Choose, find, record, or design every major sound before arranging the full song.</p><p>The student should not be halfway through the arrangement and still searching for the main kick, snare, bass, piano, pad, or synth.</p></div>
+          <div class="card"><h3>Why This Matters</h3><p>Changing core sounds too late can break the workflow. If a student writes around a weak kick and replaces it later, the bass, groove, and mix may all need adjustment.</p></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Prepare the sounds before building the full song. Sound design is part of the foundation.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Sound Palette Includes</h3><ul class="compact"><li>Kick</li><li>Snare</li><li>Clap</li><li>Hi-hat</li><li>Open hat</li><li>Cymbals</li><li>Rides</li><li>Toms</li><li>Percussion</li><li>Drum fills</li><li>Impacts</li><li>Piano</li><li>Electric piano</li><li>Guitar</li><li>Bass</li><li>Synth bass</li><li>Pad</li><li>Lead synth</li><li>Strings</li><li>Brass</li><li>Organ</li><li>Bells</li><li>Plucks</li><li>Chord layers</li><li>Melodic layers</li><li>Harmonic textures</li><li>Vocal doubles</li><li>Harmonies</li><li>Ad-libs</li><li>Vocal chops</li><li>Vocal effects</li><li>Risers</li><li>Downlifters</li><li>Sweeps</li><li>Glitches</li></ul></div>
+          <div class="card"><h3>Clarification</h3><p>Musical, harmonic, pitched, or instrumental textures belong in the sound palette. Environmental and object-based sounds come later in ear candy and foley.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">6</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>4</b><h2>Create the Musical Parts</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Now students create the actual music. They write, play, record, or program the parts that will become the song.</p><p>This is a creation stage, not the final arrangement stage. The goal is to create the musical material.</p></div>
+          <div class="card"><h3>Useful Versions</h3><ul><li>Simple version</li><li>Bigger version</li><li>Higher-energy version</li><li>Stripped-down version</li><li>Final chorus version</li></ul></div>
+          <div class="card"><h3>Example</h3><p>A student might create basic piano chords, busier chorus piano, soft intro pad, stronger final chorus pad, simple verse drums, full chorus drums, root-note bass, and a more active final-section bass line.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Parts Students May Create</h3><ul class="compact"><li>Chord progressions</li><li>Piano parts</li><li>Guitar parts</li><li>Bass lines</li><li>Drum grooves</li><li>Melodies</li><li>Hooks</li><li>Counter-melodies</li><li>Pads</li><li>Synth lines</li><li>String parts</li><li>Percussion loops</li><li>Vocal ideas</li><li>Background vocal ideas</li><li>Alternate versions</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Create the parts first. Arrange them after. This keeps students from composing and arranging every idea at the same time.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">7</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>5</b><h2>Arrange the Song</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Place the musical parts into the song blueprint. This is where the song becomes a full arrangement.</p><p>If the blueprint was created correctly, the arrangement should already have direction, contrast, energy changes, and a clear purpose for every section.</p></div>
+          <div class="card"><h3>Arrangement Means</h3><ul><li>When instruments enter.</li><li>When instruments leave.</li><li>When the song gets bigger or smaller.</li><li>When the song creates tension or release.</li><li>When the song needs space or density.</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Arrange with the blueprint, not random decisions. The template already gave the structure.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Blueprint Controls the Arrangement</h3><p>If the verse calls for piano, bass, light drums, and vocal, place only those elements. If the chorus is the biggest section, arrange it so it clearly feels bigger than the verse.</p></div>
+          <div class="card"><h3>Verification</h3><ul><li>Every section follows the blueprint.</li><li>Instruments enter and leave intentionally.</li><li>Energy rises and drops where planned.</li><li>The main section feels bigger.</li><li>The song has contrast.</li><li>No section feels like one loop copied forever.</li></ul></div>
+        </div>
+      </div>
+      <footer class="running-footer">8</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>6</b><h2>Refine Transitions and Energy</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>After the arrangement is built, refine every section change. The song should feel like one connected musical journey, not loops pasted together.</p></div>
+          <div class="card"><h3>The Two-Part Transition Rule</h3><p><strong>Setup:</strong> tells the listener a change is coming.</p><p><strong>Arrival:</strong> tells the listener the new section has landed.</p></div>
+          <div class="card"><h3>Example</h3><p>Verse to chorus setup: reverse cymbal, snare fill, vocal pickup, and filter opening on the pad. Chorus arrival: crash cymbal, full drums, stronger bass, vocal hook, and extra synth layer.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Setup Tools</h3><ul><li>Riser</li><li>Reverse cymbal</li><li>Snare build</li><li>Drum fill</li><li>Filter opening</li><li>Dropout</li><li>Vocal pickup</li><li>Tension sound</li><li>Silence before the downbeat</li></ul></div>
+          <div class="card"><h3>Arrival Tools</h3><ul><li>Impact</li><li>Crash cymbal</li><li>Kick return</li><li>Full drums entering</li><li>Bass entering</li><li>Vocal hook beginning</li><li>Chord change</li><li>Downbeat hit</li><li>New layer entering</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Every major section change needs a setup and an arrival.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">9</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>7</b><h2>Add Ear Candy and Foley Details</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Ear candy and foley are small production details that keep the listener interested and make the song feel alive.</p><p>This stage comes after the main structure, arrangement, and transitions already work. Details should not be used to fix a weak song.</p></div>
+          <div class="card"><h3>Where They Work Best</h3><ul><li>At the end of phrases.</li><li>Before new sections.</li><li>After vocal lines.</li><li>In empty spaces.</li><li>During repeated sections.</li><li>In final choruses, breakdowns, hooks, intros, outros, and transitions.</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Ear candy and foley should support the song, not steal attention from it.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Ear Candy</h3><ul class="compact"><li>Short vocal chops</li><li>Reverse vocal effects</li><li>Filter sweeps</li><li>Delay throws</li><li>Reverb throws</li><li>Small percussion hits</li><li>Glitches</li><li>One-shot effects</li><li>Tiny melodic fills</li><li>Quick synth effects</li><li>Small pitch effects</li><li>One-time drum fills</li></ul></div>
+          <div class="card"><h3>Foley and Environmental Details</h3><ul class="compact"><li>Nature sounds</li><li>Rain</li><li>Wind</li><li>Thunder</li><li>Footsteps</li><li>Door sounds</li><li>Crowd noise</li><li>Room tone</li><li>Vinyl noise</li><li>Tape noise</li><li>Street ambience</li><li>Breath sounds</li><li>Hand claps</li><li>Object sounds</li><li>Field recordings</li></ul></div>
+        </div>
+      </div>
+      <footer class="running-footer">10</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>8</b><h2>Automation and Final Production Polish</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Automation and final polish make the production move, breathe, and feel finished. This is the final production stage before the full mix process.</p><p>Students are not rebuilding the song here. They are refining what already works.</p></div>
+          <div class="card"><h3>Final Polish Includes</h3><ul><li>Cleaning awkward edits and tightening timing.</li><li>Smoothing transitions, fade-ins, and fade-outs.</li><li>Making repeated sections less repetitive.</li><li>Making important details audible.</li><li>Removing unnecessary clutter.</li><li>Checking that the song still follows the blueprint.</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Automate after the arrangement works. Automation enhances the song; it should not hide a weak arrangement.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Students May Automate</h3><ul class="compact"><li>Volume</li><li>Panning</li><li>Filters</li><li>Reverb sends</li><li>Delay sends</li><li>Effect levels</li><li>Mutes</li><li>Instrument entrances</li><li>Instrument exits</li><li>Vocal effects</li><li>Drum effects</li><li>Synth movement</li><li>Build-ups</li><li>Dropouts</li><li>Stereo width</li><li>Texture levels</li></ul></div>
+          <div class="card"><h3>Why It Matters</h3><p>Without automation, a song can feel flat, static, or unfinished. Automation helps sections move with more emotion and control.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">11</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>9</b><h2>Create the Mix Plan</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Before mixing, students create a plan. Light mixing may happen during production, but the final mix should begin with a clear strategy.</p><p>Mixing without a plan leads to plugin guessing.</p></div>
+          <div class="card"><h3>Example Mix Plan</h3><table><thead><tr><th>Area</th><th>Plan</th></tr></thead><tbody><tr><td>Vocal</td><td>Keep in front and clear</td></tr><tr><td>Drums</td><td>Make kick and snare punchy</td></tr><tr><td>Bass</td><td>Controlled and centered</td></tr><tr><td>Piano</td><td>Wide but out of the vocal's way</td></tr><tr><td>Effects</td><td>Audible but not distracting</td></tr></tbody></table></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Mixing is not guessing. If students cannot explain what they are fixing, they should not reach for a plugin yet.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Plan Questions</h3><ul><li><strong>Priority:</strong> What is the most important element?</li><li><strong>Balance:</strong> What is loudest, behind, felt, wide, or centered?</li><li><strong>Tone:</strong> Is it too dark, bright, harsh, muddy, or uncontrolled?</li><li><strong>Space:</strong> What needs reverb, delay, closeness, or distance?</li><li><strong>Dynamics:</strong> What needs punch, control, movement, or compression?</li><li><strong>Reference:</strong> What professional song guides the mix?</li></ul></div>
+        </div>
+      </div>
+      <footer class="running-footer">12</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>10</b><h2>Execute the Mix</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Now students apply the mix plan with intention. They are not guessing; they are executing the strategy they already created.</p></div>
+          <div class="card"><h3>Typical Mixing Order</h3><ul class="compact"><li>Organize session</li><li>Gain stage tracks</li><li>Set rough balance</li><li>Set panning</li><li>Clean low end</li><li>EQ important tracks</li><li>Compress where needed</li><li>Shape drums and bass</li><li>Place vocal or main instrument</li><li>Add reverb and delay</li><li>Add mix automation</li><li>Compare references</li><li>Make final adjustments</li><li>Export the mix</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>If the mix is not working, fix the plan before adding more processing.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>If the Mix Is Not Working</h3><ul><li>Did I follow the mix plan?</li><li>Is the production ready to mix?</li><li>Is the arrangement too crowded?</li><li>Are the sounds prepared correctly?</li><li>Is the vocal recorded properly?</li><li>Is the low end controlled?</li><li>Is the song too bright or muddy?</li><li>Is the balance correct?</li><li>Is the plan specific enough?</li></ul></div>
+          <div class="card"><h3>Verification</h3><p>The lead element is clear, low end controlled, vocal or main instrument placed correctly, drums and bass work together, mix has space and depth, reference direction is matched, and the mix translates outside the studio.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">13</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>11</b><h2>Create the Mastering Plan</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Once the mix is finished, students create a mastering plan. Mastering is the final quality-control stage. It is not just making the song loud.</p></div>
+          <div class="card"><h3>Important Rule</h3><p>If the mix has major problems, mastering should not be used to hide them. The student should go back and fix the mix.</p></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>A master cannot save a broken mix. Mastering should enhance a good mix, not rescue a bad one.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Planning Questions</h3><ul><li>Is the mix actually ready?</li><li>Is the low end controlled?</li><li>Is the vocal sitting correctly?</li><li>Is anything harsh?</li><li>Is anything muddy?</li><li>Is the stereo image appropriate?</li><li>Does the song need brightness, warmth, or glue?</li><li>How loud should the final song be?</li><li>What reference should it be compared to?</li><li>Is the song ready for release?</li></ul></div>
+          <div class="card"><h3>Verification</h3><p>The mix is ready, mastering goal is clear, loudness and tonal goals are clear, reference is chosen, and the student knows what the master needs before processing.</p></div>
+        </div>
+      </div>
+      <footer class="running-footer">14</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="phase-title"><b>12</b><h2>Execute the Master</h2></div>
+      <div class="phase-layout">
+        <div class="phase-main">
+          <div class="card"><h3>Goal</h3><p>Apply the mastering plan. The master is the final step before the song is complete and ready to deliver.</p></div>
+          <div class="card"><h3>Mastering May Include</h3><ul class="compact"><li>Final EQ</li><li>Gentle compression</li><li>Saturation</li><li>Stereo control</li><li>Limiting</li><li>Loudness adjustment</li><li>Tonal balance check</li><li>Reference comparison</li><li>Export settings</li><li>Final listening check</li></ul></div>
+          <div class="rule-card"><h3>Student Rule</h3><p>Master with intention, then check the result in the real world. The song is not finished until it translates outside the studio.</p></div>
+        </div>
+        <div class="phase-side">
+          <div class="card"><h3>Final Listening Checks</h3><ul><li>Studio monitors</li><li>Headphones</li><li>Phone speaker</li><li>Car speakers if possible</li><li>Small speaker if possible</li></ul></div>
+          <div class="card"><h3>Confirm</h3><ul><li>Vocal is clear.</li><li>Low end is controlled.</li><li>Song is not harsh.</li><li>Song is loud enough.</li><li>Song does not distort.</li><li>Chorus hits.</li><li>Transitions work.</li><li>Export settings are correct.</li></ul></div>
+        </div>
+      </div>
+      <footer class="running-footer">15</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="page-title"><h2>Student Checklist</h2><div class="ornament">▥</div><p>Use this before moving from one stage to the next.</p></div>
+      <div class="check-grid">
+        <div class="check-card"><h3>Reference Study</h3><ul><li>Reference studied</li><li>Structure understood</li><li>Energy path understood</li><li>Instruments identified</li><li>Transitions and details noticed</li></ul></div>
+        <div class="check-card"><h3>Song Blueprint</h3><ul><li>Markers placed</li><li>Sections labeled</li><li>Instruments assigned</li><li>Roles and energy planned</li><li>Biggest moment identified</li></ul></div>
+        <div class="check-card"><h3>Sound Palette</h3><ul><li>Drums, bass, and main instruments chosen</li><li>Pads or textures chosen if needed</li><li>FX prepared</li><li>Missing sounds designed</li><li>Sounds ready to build with</li></ul></div>
+        <div class="check-card"><h3>Musical Parts</h3><ul><li>Chords created</li><li>Drums and bass created</li><li>Melody or hook created</li><li>Supporting parts created</li><li>Alternate versions prepared</li></ul></div>
+        <div class="check-card"><h3>Arrangement</h3><ul><li>Song arranged beginning to end</li><li>Blueprint followed</li><li>Each section has purpose</li><li>Main section feels bigger</li><li>Song has contrast</li></ul></div>
+        <div class="check-card"><h3>Transitions</h3><ul><li>Major changes refined</li><li>Setup sounds used</li><li>Arrivals land clearly</li><li>Fills, risers, impacts, or dropouts used where needed</li><li>Song flows section to section</li></ul></div>
+        <div class="check-card"><h3>Detail and Polish</h3><ul><li>Ear candy supports empty spaces</li><li>Foley helps the song</li><li>Details do not distract</li><li>Automation adds movement</li><li>Clutter removed</li></ul></div>
+        <div class="check-card"><h3>Mix and Master</h3><ul><li>Mix plan created</li><li>Lead element clear</li><li>Balance and low end checked</li><li>Mastering plan created</li><li>Song checked on multiple speakers</li></ul></div>
+      </div>
+      <footer class="running-footer">16</footer>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="frame"></div>
+    <div class="content">
+      <header class="page-header"><img class="header-logo" src="../../brand/design-system/assets/logo-school-gold.png" alt=""></header>
+      <div class="page-title"><h2>The Core Lesson</h2><div class="ornament">▥</div><p>Professional music is not created by accident. A finished song requires a clear target, a clear map, prepared sounds, strong parts, intentional arrangement, controlled energy, transitions, detail, automation, planned mixing, and planned mastering.</p></div>
+      <ul class="closing-list">
+        <li>Clear target</li><li>Clear map</li><li>Prepared sounds</li><li>Strong musical parts</li><li>Intentional arrangement</li><li>Controlled energy</li><li>Professional transitions</li><li>Ear candy and foley details</li><li>Automation and final polish</li><li>Planned mixing</li><li>Planned mastering</li><li>Real-world translation</li>
+      </ul>
+      <div class="principle">
+        <h3>Final Student Rule</h3>
+        <p>The student’s job is not to guess their way to a finished song. The student’s job is to follow the method.</p>
+      </div>
+      <div class="card" style="margin-top:.24in;text-align:center;padding:.23in;">
+        <h3>Purpose of the Method</h3>
+        <p style="font-family:Georgia, 'Times New Roman', serif;font-size:.18in;line-height:1.38;color:var(--ink);">Teach students how to turn a blank session into a finished professional song by following a clear, repeatable production system.</p>
+      </div>
+      <footer class="running-footer">17</footer>
+    </div>
+  </section>
+</body>
+</html>
