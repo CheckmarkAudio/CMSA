@@ -81,6 +81,7 @@ Questions marked **Needs you** have no safe default.
   **Draft:** A student may pause for up to 180 days in any 12 months, the common limit at US career schools. Their place is held, their calendar shifts by the days away, and they resume at the start of the chapter they stopped in. Past 180 days they are marked Withdrawn and may re-enroll at the start of a module.
 - **[5N]** Is there a specific accreditor, rating body, or grant you are aiming for?
   **Draft:** Start with New Mexico. The state requires private post-secondary schools to hold state authorization or an exemption, handled by the Higher Education Department's Private Post-Secondary Schools Division. Confirm with them which applies to Checkmark. Authorization is usually the first step before accreditation or most grants, and the records the portal already plans (enrollment, attendance, progress, grades, completion) are the kind they ask for. **Needs you:** a call or email to NMHED.
+  **Checked 2026-10-24:** Checkmark is not listed in NMHED's Private Post-Secondary School Directory under any category (authorized, accredited, or exempt), and the school website claims only BBB business accreditation. No educational accreditation or state authorization was found. Ask NMHED's Private Post-Secondary Schools Division whether Checkmark needs authorization or qualifies for an exemption, before marketing the program as an official or accredited school.
 
 ## [6] Existing tools
 
