@@ -1,0 +1,11 @@
+{
+  "name": "checkmark-school-portal",
+  "private": true,
+  "description": "Checkmark School of Audio portal workspace",
+  "scripts": {
+    "booklet": "node scripts/build-booklet.js \"docs/Portal Completion Booklet.docx\""
+  },
+  "devDependencies": {
+    "docx": "9.5.1"
+  }
+}
