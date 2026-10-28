@@ -25,6 +25,7 @@ const DISPLAY = "Georgia";
 const SECTIONS = [
   {
     title: "Make It Official",
+    summary: ["Find out from New Mexico whether Checkmark needs state authorization or an exemption", "Write a tuition, refund, and cancellation policy (none exists yet)", "Check the school website makes no accreditation claims", "Clarify the Recording Connection listing; optional attorney consult"],
     home: "docs/open-questions.md",
     intro: "Checkmark is not listed in New Mexico's Private Post-Secondary School Directory as authorized, accredited, or exempt. Settle this first: it decides whether pilot enrollment can go ahead and what the school can say publicly.",
     items: [
@@ -40,6 +41,7 @@ const SECTIONS = [
   },
   {
     title: "Program Foundations",
+    summary: ["Program-wide documents: syllabus, scope and sequence, Production Method (done)", "83 learning objectives drafted, waiting for Gavin's review", "Still to write: standards and competencies, portfolio outcomes, assessment map"],
     home: "school/curriculum/, governance/syllabus/",
     intro: "The documents that define the program as a whole. Most of the structure is already written; the learning objectives are drafted and waiting for review.",
     items: [
@@ -56,6 +58,7 @@ const SECTIONS = [
   },
   {
     title: "Policies",
+    summary: ["Grading, late work, and leave policies: decisions drafted, need writing up", "Attendance, academic calendar, code of conduct, studio safety, equipment use", "Communication, privacy and records, student handbook", "A plan for enrolling minors (later)"],
     home: "school/governance/",
     intro: "Every policy file exists as a title and one line. Several have decisions already drafted in the portal plan, so they only need writing up.",
     items: [
@@ -75,6 +78,7 @@ const SECTIONS = [
   },
   {
     title: "Labs",
+    summary: ["Gavin confirms which lab belongs in which chapter", "Build the 24 core labs, Module 1 first, plus one new lab for Module 2, Chapter 7", "Restyle lab pages to the brand; 17 practice labs come later"],
     home: "school/modules/ (labs/ folders)",
     intro: "Draft plan: one required core lab per chapter (24), with the other 17 as optional practice labs. All 41 pages are placeholders today.",
     items: [
@@ -90,6 +94,7 @@ const SECTIONS = [
   },
   {
     title: "Teacher Materials and Operations",
+    summary: ["How classes run: playbook, routines, feedback framework, substitute guide", "Running the school: admissions, enrollment, starter pack, handoffs, end-of-module admin", "Studio: gear inventory and file standards; quizzes and skills checks"],
     home: "school/teacher/, operations/, studio/, assessments/",
     intro: "How the school runs day to day. Almost everything here is a placeholder. (Student progress tracking is left off: the portal replaces it.)",
     items: [
@@ -110,6 +115,7 @@ const SECTIONS = [
   },
   {
     title: "Decisions",
+    summary: ["Accept or change the drafted answers to the open questions", "Two need you: the state authorization call, and where the current tools live"],
     home: "docs/open-questions.md",
     intro: "Every open question has a draft answer based on how established programs work. Accept the drafts or mark changes by number and letter.",
     items: [
@@ -129,6 +135,7 @@ const SECTIONS = [
   },
   {
     title: "Portal Setup",
+    summary: ["Accounts needed before building: Supabase, Vercel, an email service", "Push the project to GitHub; choose the portal's web address", "Adjust the brand gold; build the clickable prototype"],
     home: "CMSA repository",
     intro: "Accounts and services the build needs before any portal code is written.",
     items: [
@@ -144,6 +151,7 @@ const SECTIONS = [
   },
   {
     title: "Portal Release 1: The Pilot",
+    summary: ["Students: sign-in, Home, lesson path with pacing, checklist, submissions, feedback", "Teachers: roster, needs-attention list, grading screen with audio player, gradebook, attendance"],
     home: "portal/ and teacher-portal/",
     intro: "Everything needed to run Module 1 on the portal. Target: about week 22.",
     items: [
@@ -162,6 +170,7 @@ const SECTIONS = [
   },
   {
     title: "Portal Releases 2 and 3",
+    summary: ["Release 2: note-taker, discussion wall and messages, reminders, comments pinned to the audio", "Release 3: Patch Lab inside the portal, resource page, reports, video lessons"],
     home: "portal/, teacher-portal/, tools/",
     intro: "After the pilot. Release 2 adds daily-use quality; Release 3 adds tools and reporting.",
     items: [
@@ -180,6 +189,7 @@ const SECTIONS = [
   },
   {
     title: "Tools and Resources",
+    summary: ["Tell us where Patch Lab, Website Builder, and the Accountant live", "Lists to write: free plugins, gear, YouTube channels, keyword dictionary", "LinkedIn Learning is parked as an idea"],
     home: "tools/ and resources/",
     intro: "The Checkmark tools already exist and are being rebuilt. The resource lists are content that can be written any time.",
     items: [
@@ -197,6 +207,7 @@ const SECTIONS = [
   },
   {
     title: "School Website",
+    summary: ["checkmarkaudioschool.com is live but describes the old 6-month format", "Confirm the program length, update the course guide, and plan the site's pages"],
     home: "school-website/",
     intro: "The public site about the school, separate from checkmarkaudio.com. It is live, but it describes the older format.",
     items: [
@@ -209,6 +220,7 @@ const SECTIONS = [
   },
   {
     title: "Grow",
+    summary: ["Later: first outcome report, grant list, accreditation research, selling Patch Lab"],
     home: "docs/portal-game-plan.md",
     intro: "What the records make possible once the portal has run for a while.",
     items: [
@@ -236,6 +248,7 @@ const MODULE_ROWS = [
 ];
 const MODULE_SECTION = {
   title: "Module Content",
+  summary: ["What each module needs before students reach it: assignments, rubric, final project brief", "Chapter plans and annotated teacher notes for all 8 chapters", "Student workbook, templates, and session files", "Module guides are done; objectives are drafted"],
   home: "school/modules/module-01…03/",
   intro: "What each module needs before students reach it. Write one module at a time: Module 1 before the pilot, Module 2 about 4 months later, Module 3 about 4 months after that.",
 };
@@ -378,24 +391,6 @@ const front = [
       ],
     });
   })(),
-  h2(`Section Map: ${total} items in all`),
-  (() => {
-    const cols = [600, 2300, 2800, 3660];
-    const header = new TableRow({ tableHeader: true, children: [headCell("#", cols[0]), headCell("Section", cols[1]), headCell("Folder home", cols[2]), headCell("Status", cols[3])] });
-    const rows = ORDER.map((s, i) => {
-      const meta = s === "MODULES" ? MODULE_SECTION : s;
-      return new TableRow({
-        cantSplit: true,
-        children: [
-          cell(para(run(String(i + 1), { size: 19, bold: true, color: C.gold }), { after: 0 }), cols[0]),
-          cell(para(run(meta.title, { size: 19, bold: true }), { after: 0 }), cols[1]),
-          cell(para(pathRun(meta.home), { after: 0 }), cols[2]),
-          cell(para(run(countLine(sectionCounts[i]), { size: 17, color: C.muted }), { after: 0 }), cols[3]),
-        ],
-      });
-    });
-    return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: cols, rows: [header, ...rows] });
-  })(),
   h2("Start Here"),
   para(run("The five items that unblock the most:")),
   numbered(run("Contact NMHED about state authorization (section 1)."), "start"),
@@ -403,6 +398,19 @@ const front = [
   numbered(run("Gavin reviews the Module 1 learning objectives (section 2)."), "start"),
   numbered(run("Share where Patch Lab, Website Builder, and the Accountant live (section 11)."), "start"),
   numbered(run("Confirm the program length for the school website: 6 or 12 months (section 12)."), "start"),
+  h2(`Section Map: ${total} items in all`),
+  para(run("What each section covers. The detailed checklist for each is on its own page.", { color: C.muted })),
+  ...ORDER.flatMap((s, i) => {
+    const meta = s === "MODULES" ? MODULE_SECTION : s;
+    return [
+      new Paragraph({ spacing: { before: 200, after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: C.line, space: 2 } }, children: [
+        run(`${i + 1}   `, { size: 22, bold: true, color: C.gold }),
+        run(meta.title, { size: 22, bold: true }),
+        run(`     ${countLine(sectionCounts[i])}`, { size: 17, color: C.muted }),
+      ] }),
+      ...meta.summary.map((line) => new Paragraph({ numbering: { reference: "checks", level: 0 }, spacing: { after: 40 }, children: [run(line, { size: 19 })] })),
+    ];
+  }),
 ];
 
 // ---------- Body sections ----------
@@ -454,6 +462,7 @@ const doc = new Document({
   },
   numbering: {
     config: [
+      { reference: "checks", levels: [{ level: 0, format: LevelFormat.BULLET, text: "☐", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 760, hanging: 320 } }, run: { color: C.gold } } }] },
       { reference: "bullets", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 300 } } } }] },
       numCfg("numbers"), numCfg("done"), numCfg("start"),
     ],
