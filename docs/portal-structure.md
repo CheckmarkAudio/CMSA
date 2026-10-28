@@ -42,7 +42,7 @@ One word per thing, used everywhere.
 | **Module** | A 4-month block of the program | 3 |
 | **Chapter** | A 2-week unit. This is the "lesson" that unlocks in the portal. | 24 (8 per module) |
 | **Class** | One 4-hour in-person session | 48 (2 per chapter) |
-| **Lab** | An interactive page inside a chapter. Each chapter has one required **core lab**; the rest are optional **practice labs** (draft). | 24 core + 17 practice |
+| **Lab** | An interactive page inside a chapter. Each chapter has one required **core lab**; the rest are optional **practice labs** (draft). | 24 core + 18 practice |
 
 The modules:
 

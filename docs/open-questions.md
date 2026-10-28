@@ -98,7 +98,7 @@ Questions marked **Needs you** have no safe default.
 ## [8] Labs
 
 - **[8A]** Is the target 24 interactive lessons, one per chapter as in the notes, or the 41 labs that exist as placeholders?
-  **Draft:** Both. Each chapter gets one **core lab**, required and tied to that chapter's essential objectives: 24 in all, matching the notes. The other 17 become **practice labs**, optional, built after the core set. The proposed core labs are listed in the game plan.
+  **Draft:** Both. Each chapter gets one **core lab**, required and tied to that chapter's essential objectives: 24 in all, matching the notes. The other 18 existing labs become **practice labs**, optional, built after the core set. The proposed core labs are listed in the game plan.
 - **[8B]** Is each lab in the right chapter?
   **Draft:** Keep the current placement. Gavin to flag any that should move.
 - **[8C]** Should Module 2, Chapter 7 get a lab?

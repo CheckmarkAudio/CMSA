@@ -19,7 +19,7 @@ Task: Initial project state for the portal workspace.
 | State authorization | Checkmark is not listed in New Mexico's private school directory as authorized, accredited, or exempt. Bridget is to contact NMHED. Until resolved, do not call the school accredited or state approved. |
 | Curriculum | Structure complete (3 modules × 8 chapters). Learning objectives drafted (83, 51 essential), awaiting Gavin. Rubrics, assignments, and chapter plans missing. |
 | Policies | All placeholders. No tuition, refund, or cancellation policy exists. |
-| Labs | 41 placeholder pages in their chapter folders. Draft plan: 24 core labs plus 17 practice labs. |
+| Labs | 41 placeholder pages in their chapter folders. Draft plan: 24 core labs (23 existing plus 1 new) and 18 practice labs. |
 | Brand | Earth-tone direction chosen; gold needs adjusting. |
 | School website | checkmarkaudioschool.com is live but describes the older 6-month format. |
 | Portal | Technology recommended (React, Supabase, Vercel, matching Dashboard-V3), not yet approved or set up. |

@@ -27,7 +27,9 @@ updated: 2026-10-27
 | `docs/portal-game-plan.md` | Pitch steps, releases, programs and costs, master timeline |
 | `docs/portal-ui-functionality.md` | How each screen works, from research into leading platforms |
 | `docs/open-questions.md` | Every open question with a draft answer |
-| `docs/Portal Completion Booklet.docx` | Word checklist: have, drafted, missing, needs Bridget/Gavin, later |
+| `docs/Portal Completion Booklet.docx` / `.pdf` | Word checklist: have, drafted, missing, needs Bridget/Gavin, later |
+| `docs/Portal Completion Workbook.docx` / `.pdf` | Fill-in version of the booklet: answer boxes, numbered slots, checkboxes, decision tables |
+| `docs/workbook-returns/` | Filled-in workbooks sent back by Bridget or Gavin, kept as received |
 | `docs/notes/total-revamp-checklist.md` | Bridget and Gavin's original planning notes |
 | `docs/research/` | Outside research (grants, other schools, reviews) |
 | `docs/ai-team/briefs/` | Task briefs for ChatGPT and Grok |
@@ -52,3 +54,4 @@ updated: 2026-10-27
 | `portal/`, `teacher-portal/`, `database/` | Where the portal will be built |
 | `tools/`, `resources/` | Note-taker, Patch Lab, Website Builder, Accountant; resource lists |
 | `scripts/build-booklet.js` | Generates the completion booklet (`npm run booklet`) |
+| `scripts/build-workbook.js` | Generates the fill-in workbook (`npm run workbook`) |

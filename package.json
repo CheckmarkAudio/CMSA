@@ -3,7 +3,8 @@
   "private": true,
   "description": "Checkmark School of Audio portal workspace",
   "scripts": {
-    "booklet": "node scripts/build-booklet.js \"docs/Portal Completion Booklet.docx\""
+    "booklet": "node scripts/build-booklet.js \"docs/Portal Completion Booklet.docx\"",
+    "workbook": "node scripts/build-workbook.js \"docs/Portal Completion Workbook.docx\""
   },
   "devDependencies": {
     "docx": "9.5.1"

@@ -98,7 +98,7 @@ The rule that holds it together: **everything students do is tied to a learning 
 
 **Third release:** Patch Lab inside the portal, resource lists, reports for grants and licensing, graduate outcomes, video slot, practice labs.
 
-**The 24 core labs** (one per chapter; the other 17 become optional practice labs)
+**The 24 core labs** (one per chapter; the other 18 existing labs become optional practice labs)
 
 | Ch | Module 1 | Module 2 | Module 3 |
 | --- | --- | --- | --- |
