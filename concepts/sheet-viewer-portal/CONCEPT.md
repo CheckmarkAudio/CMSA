@@ -1,6 +1,6 @@
 # CMSA portal in the Sheet Music Viewer format (concept)
 
-**Status:** Concept for review. Nov 28, 2026. Sample data. Nothing goes live until Gavin approves it. Bookmarks, collections, saved filters, view settings and the theme are kept in this browser (`localStorage`).
+**Status:** Concept for review, and the **design source of truth** as of Nov 28, 2026 (it supersedes the Nov 25 prototype). The ChatGPT build handoff is `HANDOFF.md` in this folder. Sample data. Nothing goes live until Gavin approves it. Bookmarks, collections, saved filters, view settings and the theme are kept in this browser (`localStorage`).
 **Try it:** see the live link in `README.md`, or open `site/index.html` on your computer. It works offline.
 
 ## The idea in one line
@@ -155,5 +155,5 @@ The glyphs are recolored with an inline SVG filter (`feFlood` + `feComposite`) t
 ## Build notes
 - Built with React, TypeScript, Tailwind and Vite. It reuses the Nov 25 prototype's data (24 chapters, objectives, sample students) and light palette (cream #FCF8F3, olive #5A6847, sage #E4E8DC, caramel, black logo, serif headings).
 - It's a classic IIFE bundle with a HashRouter, so `site/index.html` opens from file://.
-- **GitHub isn't required.** This folder is a plain static site plus its source. It can be handed to ChatGPT or Codex to publish on ChatGPT Sites later: upload `site/` as-is, or point it at `source/` and run `npm ci && npm run build`. Nothing here has been published to ChatGPT Sites, or pushed to GitHub.
+- **GitHub isn't required to view or publish it.** This folder is a plain static site plus its source. It can be handed to ChatGPT or Codex to publish on ChatGPT Sites later: upload `site/` as-is, or point it at `source/` and run `npm ci && npm run build`. The folder is on GitHub (`CheckmarkAudio/CMSA`, branch `concepts/sheet-viewer-portal`, concept only, not merged to main). Nothing here has been published to ChatGPT Sites.
 - Source is in `source/`. Run `npm ci && npm run build`; the output goes to `prototype-site/`.
