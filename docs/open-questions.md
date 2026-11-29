@@ -8,6 +8,17 @@ Draft answers below were starting points based on how established programs handl
 
 **Design source of truth (2026-11-28):** the **v5 clickable draft** (https://cmsa-viewer-portal-157027e1b057.deed.page/, files in `concepts/sheet-viewer-portal/` on GitHub branch `concepts/sheet-viewer-portal`) replaces the Nov 25 prototype for layout, navigation, tools, color, art and phone behavior. Wherever this file says "the prototype", read "the v5 clickable draft" for design questions. The Nov 25 decisions on pacing, grading, submissions, messaging and the 12-month program are unchanged.
 
+## Log — 28 November 2026
+
+A full dated list is in `concepts/sheet-viewer-portal/CHANGELOG.md`. That day:
+
+- The **v5 clickable draft** became the design source of truth (see [11]). The Nov 25 prototype is superseded; its old link now redirects to v5.
+- Recorded in this file: Patch Lab as a Release 1 embed ([6A], [11F]); Accountant out of the portal ([6D]); color presets ([10E], [11C]); viewer navigation, six lesson pages, text diet, bookmarks and collections, website clip art on theme plates, and the phone layout ([11A]–[11H]).
+- The handoff and the Portal Completion Workbook were updated to match, including eight new questions on Gavin's page 3 list.
+- Pushed to GitHub on branch `concepts/sheet-viewer-portal` only (not merged to main).
+- **Curriculum source:** the real lesson content is in **Gavin's Google Docs** on `checkmarkaudio@gmail.com`. Google Docs is **not connected** yet, so those files have not been pulled in. Intake is on the list for 29 November (`docs/TOMORROW.md`).
+
+
 ## [1] Unlocking and pacing
 
 - **[1A]** Is pacing tracked per student, each with their own calendar and holds, rather than per class?
@@ -237,4 +248,4 @@ Author: Grok Bot (for Bridget)
 Task: Align the open questions with the v5 clickable draft (Bridget, 2026-11-28).
 Date: 2026-11-28
 Status: Documentation update; the 2026-11-28 decisions are provisional until Bridget and Gavin have tried the v5 draft. Committed on branch `concepts/sheet-viewer-portal` only; not merged to main.
-Scope: Added the 2026-11-28 updates to [6A] to [6D], [10A], [10B] and [10E], added section [11], and extended the details list. All 2026-11-25 decisions are unchanged.
+Scope: Added the 2026-11-28 updates to [6A] to [6D], [10A], [10B] and [10E], added section [11], extended the details list, and added this Log section (see also CHANGELOG.md and docs/TOMORROW.md). All 2026-11-25 decisions are unchanged.

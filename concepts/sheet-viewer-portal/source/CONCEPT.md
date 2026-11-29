@@ -2,6 +2,7 @@
 
 **Status:** Concept for review, and the **design source of truth** as of Nov 28, 2026 (it supersedes the Nov 25 prototype). The ChatGPT build handoff is `HANDOFF.md` in this folder. Sample data. Nothing goes live until Gavin approves it. Bookmarks, collections, saved filters, view settings and the theme are kept in this browser (`localStorage`).
 **Try it:** see the live link in `README.md`, or open `site/index.html` on your computer. It works offline.
+**Log:** `CHANGELOG.md` (everything shipped on 28 November 2026, v1 through v5 and the consistency pass).
 
 ## The idea in one line
 The whole portal works like the **Checkmark Sheet Music Viewer**. A sidebar picks a shelf, a library list shows what's on that shelf, and a reader opens one item and turns its pages.
@@ -157,3 +158,15 @@ The glyphs are recolored with an inline SVG filter (`feFlood` + `feComposite`) t
 - It's a classic IIFE bundle with a HashRouter, so `site/index.html` opens from file://.
 - **GitHub isn't required to view or publish it.** This folder is a plain static site plus its source. It can be handed to ChatGPT or Codex to publish on ChatGPT Sites later: upload `site/` as-is, or point it at `source/` and run `npm ci && npm run build`. The folder is on GitHub (`CheckmarkAudio/CMSA`, branch `concepts/sheet-viewer-portal`, concept only, not merged to main). Nothing here has been published to ChatGPT Sites.
 - Source is in `source/`. Run `npm ci && npm run build`; the output goes to `prototype-site/`.
+
+## Log — 28 November 2026
+A full dated list is in `CHANGELOG.md`. In short, on this day:
+
+- The portal was redrawn in the **Sheet Music Viewer** format (sidebar, list, reader; six lesson pages). That clickable draft (v5) is now the **design source of truth**.
+- **Text diet** and hover / long-press reveals; **four color presets** (Workbook light is the default); **filters, zoom, bookmarks and collections**.
+- **Patch Lab** is embedded and a **Release 1 priority**; **Accountant is out**.
+- **Website clip art** on **theme-colored plates** (v5); **phone swipe panes** and a bottom tab bar (v4).
+- Published at https://cmsa-viewer-portal-157027e1b057.deed.page/. The old Nov 25 link now **redirects** here.
+- Pushed to GitHub on branch `concepts/sheet-viewer-portal` (not merged to main). The handoff, workbook and open questions were updated to match.
+- **Curriculum source:** the real lesson content is in **Gavin's Google Docs** on `checkmarkaudio@gmail.com`. Google Docs is **not connected** yet, so those files have not been pulled in.
+- Open questions are in this file (above) and in `docs/open-questions.md`. Tasks for 29 November: `docs/TOMORROW.md`.

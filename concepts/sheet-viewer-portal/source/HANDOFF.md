@@ -104,6 +104,7 @@ Videos, transcripts, checkpoint and test questions are generated from the object
 8. [Working rules for ChatGPT](#8-working-rules-for-chatgpt)
 - [Appendix A: What the prototype contains](#appendix-a-what-the-prototype-contains)
 - [Appendix B: Where the facts came from](#appendix-b-where-the-facts-came-from)
+- [Log (28 November 2026)](#log--28-november-2026)
 
 ---
 
@@ -685,3 +686,14 @@ interface Progress { status: 'todo'|'submitted'|'returned'|'done';
 ## Appendix B: Where the facts came from
 
 Bridget's CMSA repository on her Mac (read-only for this handoff): `docs/open-questions.md` (decisions dated 2026-11-25, provisional), `docs/portal-game-plan.md` (releases, costs, timeline; draft 2, 2026-10-24), `docs/portal-structure.md` (v2.0, 2026-10-24), `docs/portal-ui-functionality.md` (draft 1, 2026-10-24), `portal/README.md`, `START_HERE/PROJECT_STATE.md` (updated 2026-10-27), `school/curriculum/learning-objectives-master-list.md` (draft 1: 83 objectives, 51 essential), `brand/README.md` and `brand/design-system/`; plus the prototype source. Colors and logo come from the student workbook PDF and the school's logo files. **Where the older docs and the newer decisions differ, the 2026-11-25 decisions and the prototype's visual design win** (e.g. an older brand note said "earthy gold and browns with green accent"; Bridget has since chosen the workbook's cream + olive + caramel look, and the program length is 12 months, not 6). Prices and rules cited were from public pages as of October 2026 and must be re-confirmed.
+
+## Log — 28 November 2026
+
+A full dated list of the clickable draft (v1 to v5, then the consistency pass) is in `concepts/sheet-viewer-portal/CHANGELOG.md`. The short version:
+
+- Bridget reviewed the **v5 clickable draft** and made it the **design source of truth** (this handoff's section 0A). The Nov 25 prototype is **superseded**.
+- Shipped in the draft: viewer-format navigation; six lesson pages; the text diet and hover reveals; four color presets (Workbook light is the default); filters, zoom, bookmarks and collections; **Patch Lab embedded as a Release 1 priority**; **Accountant out**; website clip art on theme-colored plates; phone swipe panes and a bottom tab bar.
+- **Live:** https://cmsa-viewer-portal-157027e1b057.deed.page/. The old link https://cmsa-portal-d81461cfb88a1fcc.deed.page/ now **redirects** here.
+- **GitHub:** branch `concepts/sheet-viewer-portal` (commits `efabc6c` concept, `b875fdd` docs). Not merged to main. No pull request yet.
+- The workbook and `docs/open-questions.md` were updated to match. Tomorrow's checklist is `docs/TOMORROW.md`.
+- **Curriculum source:** the real lesson content is in **Gavin's Google Docs** on `checkmarkaudio@gmail.com`. Google Docs is **not connected** yet, so those files have not been pulled in.
