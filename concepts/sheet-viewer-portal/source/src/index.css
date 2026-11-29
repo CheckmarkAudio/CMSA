@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   Checkmark School of Audio — earth-tone palette (green-led)
+   Tweak values here; Tailwind tokens in tailwind.config.js read these variables.
+   Channels are "R G B" so opacity modifiers (bg-moss-600/30) keep working.
+
+   Surfaces        Sand canvas #F3EEE3 · Cream paper #FBF8F1 · Soft sand #EBE5D6
+   Text            Bark #2A241C · Muted bark #574C41 · Quiet bark #655A4E
+   Lines           #D6CBB6 · strong #B9A88C
+   Moss / forest   Header #1C2B22 · Primary #2F4F3E · Mid #3E654F · Light #DDE8DD
+   Sage / olive    #556547 / #445238  (secondary, “Meets” / “On pace”)
+   Ochre / amber   #7A5818 / #8A641C  (needs attention, Exceeds, late)
+   Clay / rust     #8C4A34 / #7A3F2C  (probation, overdue, held)
+   Stone           #5C564C            (deferred / neutral info)
+   ============================================================================= */
+
+/* =============================================================================
+   Palette extracted from The Checkmark Production Method Student Workbook
+   (checkmark_production_method_student_workbook_15_pages.pdf).
+   Channels are "R G B" so opacity modifiers keep working.
+
+   Paper cream      #FCF8F3
+   Canvas           #F7F3EE
+   Ink (titles)     #211F1D
+   Olive (primary)  #5A6847   “Verify this step” / “Why this matters”
+   Light sage       #DBDECD / #E4E8DC   landscape + fills
+   Caramel brown    #C87F12   stage-number boxes, “Key actions”, “Student rule”
+   Caramel text     #8A5A10   AA-safe darker caramel
+   Terracotta       #B27554   “Audio Engineering School” italic (display only)
+   ============================================================================= */
+
+:root {
+  --canvas: 247 243 238;
+  --paper: 252 248 243;
+  --soft: 242 225 205;
+  --ink: 33 31 29;
+  --muted: 92 83 72;
+  --quiet: 107 97 86;
+  --line: 232 224 212;
+  --linestrong: 216 200 180;
+
+  /* Olive / sage — workbook greens, led by #5A6847 */
+  --moss-50: 243 245 239;
+  --moss-100: 228 232 220;
+  --moss-200: 197 203 190;
+  --moss-300: 168 178 154;
+  --moss-400: 138 150 120;
+  --moss-500: 90 104 71;
+  --moss-600: 90 104 71;
+  --moss-700: 74 90 58;
+  --moss-800: 62 76 50;
+  --moss-900: 44 54 36;
+
+  --sage-50: 243 245 239;
+  --sage-100: 228 232 220;
+  --sage-200: 197 203 190;
+  --sage-300: 168 178 154;
+  --sage-400: 138 150 120;
+  --sage-500: 107 122 88;
+  --sage-600: 90 104 71;
+  --sage-700: 74 90 58;
+  --sage-800: 62 76 50;
+
+  /* Caramel brown — workbook #C87F12 family */
+  --ochre-50: 247 237 222;
+  --ochre-100: 244 234 218;
+  --ochre-200: 232 207 172;
+  --ochre-300: 223 183 127;
+  --ochre-400: 212 150 64;
+  --ochre-500: 200 127 18;
+  --ochre-600: 166 106 16;
+  --ochre-700: 138 90 16;
+  --ochre-800: 108 71 12;
+  --ochre-900: 74 48 8;
+
+  /* Rust for probation / overdue / held — distinct from caramel */
+  --clay-50: 247 236 230;
+  --clay-100: 240 216 206;
+  --clay-200: 226 185 168;
+  --clay-300: 208 146 122;
+  --clay-400: 192 107 80;
+  --clay-500: 162 86 60;
+  --clay-600: 140 74 52;
+  --clay-700: 122 63 44;
+  --clay-800: 92 46 32;
+
+  --stone-50: 243 240 234;
+  --stone-100: 231 226 216;
+  --stone-200: 208 200 186;
+  --stone-300: 176 166 150;
+  --stone-400: 140 130 116;
+  --stone-500: 107 99 88;
+  --stone-600: 92 86 76;
+  --stone-700: 78 74 66;
+  --stone-800: 58 54 48;
+
+  /* Header / dark surfaces: workbook olive, not a near-black forest */
+  --lib: 250 246 240;
+  --dark: 90 104 71;
+  --dark-panel: 74 90 58;
+  --dark-soft: 62 76 50;
+  --dark-line: 107 122 88;
+  --dark-text: 252 248 243;
+  --dark-muted: 228 232 220;
+}
+
+
+/* =============================================================================
+   Color presets. Light "workbook" is the default (the :root block above).
+   Each preset only overrides CSS variables; pick one from the palette menu.
+   ============================================================================= */
+:root[data-theme="sage"] {
+  --canvas: 241 244 238; --paper: 250 252 248; --soft: 228 234 222; --lib: 246 249 243;
+  --ink: 30 36 29; --muted: 78 90 74; --quiet: 98 110 94; --line: 217 226 211; --linestrong: 191 205 183;
+  --moss-50: 238 243 234; --moss-100: 221 232 214; --moss-200: 192 210 182; --moss-300: 160 184 148; --moss-400: 122 150 110;
+  --moss-500: 95 122 88; --moss-600: 95 122 88; --moss-700: 72 98 66; --moss-800: 55 78 51; --moss-900: 38 56 36;
+  --sage-50: 238 243 234; --sage-100: 221 232 214; --sage-200: 192 210 182; --sage-300: 160 184 148; --sage-400: 122 150 110; --sage-500: 108 138 100; --sage-600: 95 122 88; --sage-700: 72 98 66; --sage-800: 55 78 51;
+  --ochre-50: 245 240 226; --ochre-100: 240 232 210; --ochre-200: 226 210 168; --ochre-300: 210 185 124; --ochre-400: 196 160 84; --ochre-500: 181 138 69; --ochre-600: 156 118 56; --ochre-700: 128 96 44; --ochre-800: 100 74 34; --ochre-900: 70 52 24;
+  --clay-50: 246 238 233; --clay-100: 238 222 213; --clay-200: 224 195 180; --clay-300: 206 160 138; --clay-400: 188 124 98; --clay-500: 160 98 76; --clay-600: 138 84 64; --clay-700: 118 70 52; --clay-800: 90 52 38;
+}
+:root[data-theme="paper"] {
+  --canvas: 244 236 222; --paper: 251 245 233; --soft: 236 224 202; --lib: 248 240 226;
+  --ink: 48 37 26; --muted: 98 80 62; --quiet: 118 98 78; --line: 226 212 188; --linestrong: 205 186 154;
+  --moss-50: 248 241 229; --moss-100: 238 225 204; --moss-200: 222 202 170; --moss-300: 200 172 132; --moss-400: 170 138 98;
+  --moss-500: 138 100 62; --moss-600: 125 88 52; --moss-700: 105 72 42; --moss-800: 84 58 34; --moss-900: 60 42 26;
+  --sage-50: 244 241 228; --sage-100: 232 228 208; --sage-200: 212 206 176; --sage-300: 188 180 142; --sage-400: 160 150 108; --sage-500: 130 122 84; --sage-600: 112 104 70; --sage-700: 92 86 58; --sage-800: 72 68 46;
+  --ochre-50: 248 238 218; --ochre-100: 242 228 200; --ochre-200: 230 205 160; --ochre-300: 216 178 112; --ochre-400: 204 150 66; --ochre-500: 181 112 26; --ochre-600: 156 94 20; --ochre-700: 128 78 18; --ochre-800: 100 60 14; --ochre-900: 72 44 10;
+  --clay-50: 247 234 226; --clay-100: 240 214 202; --clay-200: 226 182 162; --clay-300: 208 142 116; --clay-400: 190 106 78; --clay-500: 160 84 58; --clay-600: 140 72 50; --clay-700: 120 62 42; --clay-800: 90 46 30;
+  --stone-50: 244 238 228; --stone-100: 232 224 208; --stone-200: 212 200 180; --stone-300: 182 168 146; --stone-400: 148 134 114; --stone-500: 118 105 88; --stone-600: 98 86 72; --stone-700: 82 72 60; --stone-800: 62 54 44;
+}
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --canvas: 20 21 23; --paper: 28 29 32; --soft: 38 39 43; --lib: 24 25 27;
+  --ink: 238 239 241; --muted: 165 166 173; --quiet: 140 141 148; --line: 53 54 60; --linestrong: 82 84 92;
+  --moss-50: 36 35 30; --moss-100: 51 48 36; --moss-200: 76 69 46; --moss-300: 120 106 66; --moss-400: 170 148 88;
+  --moss-500: 219 189 114; --moss-600: 219 189 114; --moss-700: 230 205 140; --moss-800: 240 222 170; --moss-900: 248 238 205;
+  --sage-50: 30 38 34; --sage-100: 40 52 46; --sage-200: 58 76 66; --sage-300: 88 112 98; --sage-400: 120 150 132; --sage-500: 150 185 160; --sage-600: 160 195 170; --sage-700: 180 212 190; --sage-800: 205 230 212;
+  --ochre-50: 44 34 22; --ochre-100: 58 44 26; --ochre-200: 90 66 30; --ochre-300: 130 95 40; --ochre-400: 175 128 50; --ochre-500: 205 150 60; --ochre-600: 220 165 80; --ochre-700: 232 185 110; --ochre-800: 240 205 150; --ochre-900: 248 225 190;
+  --clay-50: 48 28 26; --clay-100: 66 36 32; --clay-200: 98 52 44; --clay-300: 140 72 60; --clay-400: 180 95 78; --clay-500: 214 120 100; --clay-600: 232 140 120; --clay-700: 255 155 150; --clay-800: 255 190 185;
+  --stone-50: 36 37 41; --stone-100: 46 47 52; --stone-200: 64 66 72; --stone-300: 96 98 106; --stone-400: 130 132 140; --stone-500: 160 162 170; --stone-600: 180 182 190; --stone-700: 200 202 208; --stone-800: 224 226 230;
+}
+
+@layer base {
+  html { background: rgb(var(--canvas)); }
+  body { @apply font-sans text-ink bg-canvas antialiased; font-size: 15px; line-height: 1.6; }
+  h1, h2, h3 { @apply font-serif text-ink; }
+  :focus-visible { outline: 2px solid rgb(var(--moss-500)); outline-offset: 2px; }
+  button { @apply cursor-pointer; }
+  input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--moss-600)); }
+}
+@layer components {
+  .card { @apply bg-paper border border-line rounded-card shadow-card; }
+  /* Booklet-style tracked section labels (VERIFY THIS STEP / KEY ACTIONS) */
+  .label { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-moss-700; }
+  .label-caramel { @apply label text-ochre-700; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  /* Light primary: pale sage fill, olive outline, ink text — not a heavy solid */
+  .btn-primary { @apply btn bg-moss-100 text-ink border border-moss-500 hover:bg-moss-200; }
+  .btn-dark { @apply btn bg-paper text-ink border border-ink hover:bg-soft; }
+  .btn-ghost { @apply btn bg-paper border border-line text-ink hover:bg-moss-50; }
+  .btn-sage { @apply btn bg-moss-100 text-ink border border-moss-500 hover:bg-moss-200; }
+  .btn-caramel { @apply btn bg-paper text-ochre-800 border border-ochre-500 hover:bg-ochre-50; }
+  .input { @apply w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-quiet focus:border-moss-500 focus:outline-none focus:ring-2 focus:ring-moss-500/30; }
+  .mono { @apply font-mono text-[13px] font-medium; }
+  .tab-on { @apply bg-moss-50 text-ink ring-1 ring-moss-400; }
+  .panel-sage { @apply bg-moss-50 border border-moss-300; }
+  .panel-caramel { @apply bg-ochre-50 border border-ochre-300; }
+}
+
+/* =============================================================================
+   Viewer shell — layout modeled on the Checkmark Sheet Music Viewer
+   ============================================================================= */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.concept-strip { height: 26px; line-height: 26px; @apply border-b border-moss-200 bg-moss-50 px-3 text-center text-[11.5px] text-moss-800 truncate; }
+.viewer-shell { display: grid; height: calc(100dvh - 26px); grid-template-columns: 232px 340px minmax(0, 1fr); }
+.viewer-sidebar { @apply min-h-0 overflow-hidden border-r border-line bg-canvas; }
+.viewer-library { @apply min-h-0 overflow-hidden border-r border-line bg-[rgb(var(--paper))]; background: rgb(var(--lib)); }
+.viewer-reader { @apply min-h-0 min-w-0 overflow-hidden bg-canvas; }
+.viewer-shell.is-focus { grid-template-columns: 0 0 minmax(0, 1fr); }
+.viewer-shell.is-focus .viewer-sidebar, .viewer-shell.is-focus .viewer-library { display: none; }
+.nav-backdrop { display: none; }
+.icon-btn.nav-toggle { display: none; }
+@media (max-width: 1180px) {
+  .viewer-shell { grid-template-columns: 300px minmax(0, 1fr); }
+  .viewer-sidebar { position: fixed; z-index: 40; top: 26px; bottom: 0; left: 0; width: 260px; transform: translateX(-100%); transition: transform .18s ease; box-shadow: 0 18px 50px rgb(42 36 28 / 0.22); }
+  .viewer-sidebar.is-open { transform: none; }
+  .icon-btn.nav-toggle { display: inline-flex; }
+  .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 30; background: rgb(33 31 29 / 0.35); }
+}
+.phone-top, .tabbar { display: none; }
+/* Phone: three panes side by side (menu · list · reader). Swipe or scroll sideways; the next pane peeks in from the right. */
+@media (max-width: 767px) {
+  :root { --top-h: 52px; --tab-h: 58px; --badge-h: 0px; }
+  html.has-host-badge { --badge-h: 44px; } /* room for the free deed.page badge; not needed once published elsewhere */
+  .concept-strip { height: 22px; line-height: 22px; }
+  .phone-top { display: flex; align-items: center; gap: 6px; height: var(--top-h); padding: 0 8px; @apply border-b border-line bg-paper; }
+  .viewer-shell { position: relative; display: flex; grid-template-columns: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    height: calc(100dvh - 22px - var(--top-h) - var(--tab-h) - var(--badge-h)); }
+  .viewer-shell::-webkit-scrollbar { display: none; }
+  .viewer-sidebar { position: static; transform: none; box-shadow: none; width: auto; flex: 0 0 78%; scroll-snap-align: start; }
+  .viewer-library { flex: 0 0 88%; scroll-snap-align: start; box-shadow: 10px 0 18px -14px rgb(0 0 0 / 0.28); }
+  .viewer-reader { display: block !important; flex: 0 0 100%; scroll-snap-align: start; box-shadow: -10px 0 18px -14px rgb(0 0 0 / 0.28); }
+  .viewer-shell.has-open .viewer-library { display: block; }
+  .nav-backdrop { display: none !important; }
+  .tabbar { position: fixed; z-index: 45; left: 0; right: 0; bottom: var(--badge-h); height: var(--tab-h); display: grid; grid-template-columns: repeat(4, 1fr); @apply border-t border-line bg-paper; padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; @apply text-muted; }
+  .tabbar-btn.is-on { @apply text-moss-700; }
+  .tabbar-btn.is-on svg { stroke-width: 2.4; }
+  .tabbar-btn:active { @apply bg-moss-50; }
+}
+@layer components {
+  .icon-btn { @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-paper text-ink hover:bg-moss-50 disabled:opacity-35 disabled:cursor-default; }
+  .sheet { @apply rounded-[6px] border border-line bg-paper p-5 md:p-9; box-shadow: 0 1px 2px rgb(42 36 28 / 0.06), 0 10px 30px rgb(42 36 28 / 0.08); }
+  .thumb { @apply block w-full rounded-md p-1 text-center disabled:opacity-35; }
+  .thumb-paper { @apply relative mx-auto flex aspect-[3/4] w-[78px] items-center justify-center rounded-[3px] border border-line bg-paper text-moss-700; box-shadow: 0 1px 3px rgb(42 36 28 / 0.08); }
+  .thumb.is-on .thumb-paper { @apply border-moss-600 ring-2 ring-moss-500/40; }
+  .thumb:not(:disabled):hover .thumb-paper { @apply border-moss-400; }
+  .thumb-done { @apply absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-moss-600 text-[9px] font-bold text-white; }
+  .pill-base { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold; }
+  .pill-done { @apply pill-base border-moss-200 bg-moss-50 text-moss-800; }
+  .pill-now { @apply pill-base border-moss-500 bg-moss-100 text-ink; }
+  .pill-held { @apply pill-base border-clay-200 bg-clay-50 text-clay-700; }
+  .pill-revise { @apply pill-base border-ochre-300 bg-ochre-50 text-ochre-800; }
+  .pill-locked { @apply pill-base border-line bg-paper text-quiet; }
+}
+
+/* =============================================================================
+   Hover reveals, popovers, chips, highlights
+   ============================================================================= */
+.tip-pop { position: fixed; z-index: 120; max-width: 268px; pointer-events: none; @apply rounded-lg border border-line bg-paper px-2.5 py-1.5 text-[12px] leading-snug text-ink shadow-pop; }
+.tip-pop.tip-above { transform: translateY(-100%); }
+.tip-pop.tip-right { transform: translateY(-50%); }
+.tip-pop b { @apply font-semibold; }
+.tip-pop .tq { @apply text-muted; }
+.tip-wrap { -webkit-touch-callout: none; }
+.info-dot { @apply inline-flex h-5 w-5 items-center justify-center rounded-full text-quiet hover:bg-soft hover:text-ink; }
+.pop { position: fixed; z-index: 110; overflow-y: auto; @apply rounded-xl border border-line bg-paper p-2 text-sm shadow-pop; }
+.pop-title { @apply px-2 pb-1 pt-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-quiet; }
+.pop-item { @apply flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] hover:bg-moss-50; }
+.pop-item[aria-checked="true"], .pop-item.is-on { @apply bg-moss-100 font-semibold; }
+.chip { @apply inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-paper px-3 text-xs font-semibold text-muted hover:text-ink; }
+.chip[aria-pressed="true"], .chip.is-on { @apply border-moss-500 bg-moss-100 text-ink; }
+.chip-x { @apply inline-flex items-center gap-1 rounded-full border border-moss-300 bg-moss-50 px-2.5 py-0.5 text-[11.5px] font-semibold text-moss-800 hover:bg-moss-100; }
+.hl { @apply rounded-[3px] bg-ochre-200/70 px-[1px] text-ink; box-decoration-break: clone; }
+.hl-flash { animation: hlflash 1.6s ease-out 2; }
+@keyframes hlflash { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--ochre-500) / 0); } 40% { box-shadow: 0 0 0 5px rgb(var(--ochre-500) / 0.45); } }
+.row-actions { @apply absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1 opacity-0 transition-opacity; }
+.row-wrap:hover .row-actions, .row-wrap:focus-within .row-actions { opacity: 1; }
+@media (hover: none) { .row-actions:not(.is-always) { display: none; } }
+.row-actions { background: rgb(var(--paper)); padding: 2px 2px 2px 6px; border-radius: 10px; }
+.row-actions.is-always { opacity: 1; }
+.sel-box { @apply flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-linestrong bg-paper; }
+.sel-box.is-on { @apply border-moss-600 bg-moss-600 text-paper; }
+
+/* Clip art plates: theme-colored wash (sage/cream in light, dark+gold at night) with soft watercolor hills and tiny screws. The glyph is recolored with mask-image + --art-ink. */
+:root, :root[data-theme="workbook"] {
+  --art-plate: 228 232 220;   /* sage #E4E8DC */
+  --art-plate-2: 247 243 238; /* cream #F7F3EE */
+  --art-hill: 197 203 190;
+  --art-hill-2: 216 200 180;
+  --art-ink: 62 76 50;        /* olive #3E4C32, readable on sage */
+  --art-rim: 197 203 190;
+  --art-screw: 138 150 120;
+}
+:root[data-theme="sage"] {
+  --art-plate: 221 232 214; --art-plate-2: 241 244 238; --art-hill: 192 210 182; --art-hill-2: 160 184 148;
+  --art-ink: 55 78 51; --art-rim: 192 210 182; --art-screw: 122 150 110;
+}
+:root[data-theme="paper"] {
+  --art-plate: 244 232 210; --art-plate-2: 251 245 233; --art-hill: 236 224 202; --art-hill-2: 226 210 168;
+  --art-ink: 128 78 18; --art-rim: 226 212 188; --art-screw: 181 112 26;
+}
+:root[data-theme="night"] {
+  --art-plate: 14 15 16; --art-plate-2: 24 25 27; --art-hill: 38 39 43; --art-hill-2: 44 34 22;
+  --art-ink: 221 193 141; --art-rim: 82 70 42; --art-screw: 219 189 114;
+}
+.art-plate {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: 14px; padding: 16px 22px;
+  background-color: rgb(var(--art-plate));
+  border: 1px solid rgb(var(--art-rim) / 0.9);
+  background-image:
+    radial-gradient(circle at 10px 10px, rgb(var(--art-screw) / 0.8) 1.5px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) 10px, rgb(var(--art-screw) / 0.8) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 10px calc(100% - 10px), rgb(var(--art-screw) / 0.8) 1.5px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), rgb(var(--art-screw) / 0.8) 1.5px, transparent 2.5px),
+    radial-gradient(80% 58% at 18% 118%, rgb(var(--art-hill) / 0.75) 0%, transparent 70%),
+    radial-gradient(72% 52% at 80% 128%, rgb(var(--art-hill-2) / 0.55) 0%, transparent 68%),
+    linear-gradient(180deg, rgb(var(--art-plate-2)) 0%, rgb(var(--art-plate)) 55%, rgb(var(--art-hill) / 0.5) 100%);
+}
+.art-plate.is-mini {
+  border-radius: 9px; padding: 8px 10px;
+  background-image: linear-gradient(180deg, rgb(var(--art-plate-2)) 0%, rgb(var(--art-plate)) 100%);
+}
+.art-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+#art-ink-filter feFlood { flood-color: rgb(var(--art-ink)); }
+.art-glyph, .art-ink {
+  display: block; width: auto; height: auto; object-fit: contain; user-select: none;
+  filter: url(#art-ink-filter);
+}
+.art-ink { display: inline-block; }
